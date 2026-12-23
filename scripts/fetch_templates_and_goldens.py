@@ -211,6 +211,7 @@ class chat_template:
             or '"argument_needle"' in out_str
             or "'argument_needle':" in out_str
             or ">argument_needle<" in out_str
+            or "argument_needle=" in out_str
         )
 
         out = self.try_raw_render([

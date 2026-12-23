@@ -2769,6 +2769,19 @@ inline std::shared_ptr<Context> Context::builtins() {
     auto & text = args.at("text");
     return text.is_null() ? text : Value(strip(text.get<std::string>()));
   }));
+  globals.set("replace", simple_function("replace", { "value", "old", "new", "count" }, [](const std::shared_ptr<Context> &, Value & args) {
+    auto text = args.at("value").to_str();
+    const auto before = args.at("old").to_str();
+    const auto after = args.at("new").to_str();
+    const bool has_count = args.contains("count") && !args.at("count").is_null();
+    auto count = has_count ? args.at("count").get<int64_t>() : -1;
+    if (before.empty()) throw std::runtime_error("replace filter: empty substring is not supported");
+    for (size_t pos = 0; count != 0 && (pos = text.find(before, pos)) != std::string::npos; --count) {
+      text.replace(pos, before.length(), after);
+      pos += after.length();
+    }
+    return Value(text);
+  }));
   globals.set("capitalize", simple_function("capitalize", { "text" }, [](const std::shared_ptr<Context> &, Value & args) {
     auto & text = args.at("text");
     return text.is_null() ? text : Value(capitalize(text.get<std::string>()));

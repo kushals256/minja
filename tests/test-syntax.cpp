@@ -143,6 +143,16 @@ TEST(SyntaxTest, SimpleCases) {
     EXPECT_EQ(
         "Abc",
         render("{{ 'aBc' | capitalize }}", {}, {}));
+    EXPECT_EQ("aouiXYZaouiXYZaoui",
+        render("{{ 'abcXYZabcXYZabc' | replace('bc', 'oui') }}", {}, {}));
+    EXPECT_EQ("okXYZokXYZabc",
+        render("{{ 'abcXYZabcXYZabc' | replace('abc', 'ok', 2) }}", {}, {}));
+    EXPECT_EQ("abcXYZabcXYZabc",
+        render("{{ 'abcXYZabcXYZabc' | replace('def', 'ok') }}", {}, {}));
+    EXPECT_EQ("aaaa",
+        render("{{ 'aa' | replace('a', 'aa') }}", {}, {}));
+    EXPECT_EQ("1-5",
+        render("{{ 105 | replace(0, '-') }}", {}, {}));
     EXPECT_EQ(
         "abc",
         render("{{ 'AbC' | lower }}", {}, {}));

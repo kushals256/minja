@@ -209,7 +209,8 @@ class chat_template {
             return contains(out_str, "<parameter=argument_needle>")
                 || contains(out_str, "\"argument_needle\"")
                 || contains(out_str, "'argument_needle':")
-                || contains(out_str, ">argument_needle<");
+                || contains(out_str, ">argument_needle<")
+                || contains(out_str, "argument_needle=");
         };
 
         // Note: the arguments are rendered in both cases, but may be double-escaped, which we don't want.

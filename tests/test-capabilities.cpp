@@ -320,6 +320,20 @@ TEST(CapabilitiesTest, GLM46) {
     EXPECT_FALSE(caps.requires_typed_content);
 }
 
+TEST(CapabilitiesTest, LFM2) {
+    auto caps = get_caps("tests/LiquidAI-LFM2-1.2B.jinja");
+    EXPECT_TRUE(caps.supports_system_role);
+    EXPECT_TRUE(caps.supports_tools);
+    EXPECT_TRUE(caps.supports_tool_calls);
+    EXPECT_FALSE(caps.supports_tool_call_id);
+    EXPECT_TRUE(caps.supports_tool_responses);
+    EXPECT_TRUE(caps.supports_parallel_tool_calls);
+    EXPECT_TRUE(caps.requires_object_arguments);
+    EXPECT_FALSE(caps.requires_non_null_content);
+    EXPECT_FALSE(caps.requires_non_empty_content);
+    EXPECT_FALSE(caps.requires_typed_content);
+}
+
 // Synthetic template based on DeepSeek V3.2's DSML format (encoding_dsv32.py)
 // V3.2 doesn't provide a Jinja template, so we replicate its Python encoding logic
 // DSML format: <｜DSML｜parameter name="argument_needle" string="true">

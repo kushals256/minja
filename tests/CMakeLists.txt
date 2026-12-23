@@ -105,6 +105,7 @@ set(MODEL_IDS
     HuggingFaceTB/SmolLM3-3B
     Infinigence/Megrez-3B-Instruct
     LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct
+    LiquidAI/LFM2-1.2B
     MiniMaxAI/MiniMax-Text-01
     MiniMaxAI/MiniMax-VL-01
     NousResearch/Hermes-3-Llama-3.1-70B
